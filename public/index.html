@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>Internal Policy Assistant</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">INTERNAL - POLICY GUIDANCE</p>
+        <h1>Policy Assistant</h1>
+        <p class="subtitle">
+          Cited answers from approved policy documents.
+        </p>
+      </header>
+
+      <section class="notice">
+        <strong>Use responsibly.</strong>
+        Answers are guidance, not approval. For exceptions or urgent incidents,
+        contact the policy owner.
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <label>
+            Role
+            <select id="role">
+              <option value="employee">Employee</option>
+              <option value="manager">Manager</option>
+              <option value="finance">Finance</option>
+              <option value="security">Security</option>
+            </select>
+          </label>
+
+          <span id="status">Loading policy documents...</span>
+        </div>
+
+        <div id="conversation" aria-live="polite">
+          <article class="assistant">
+            <p>
+              Ask about remote work, expenses, or information security.
+            </p>
+          </article>
+        </div>
+
+        <form id="ask">
+          <label class="sr-only" for="question">
+            Ask a policy question
+          </label>
+
+          <textarea
+            id="question"
+            rows="3"
+            placeholder="Example: What should I do if I suspect a phishing email?"
+            required
+          ></textarea>
+
+          <button type="submit">Ask policy assistant</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Available policy documents</h2>
+        <div id="policies" class="policies"></div>
+      </section>
+
+      <section class="dashboard">
+        <article>
+          <h2>Metrics</h2>
+          <pre id="metrics">Available in Week 4.</pre>
+        </article>
+
+        <article>
+          <h2>Evaluation</h2>
+          <pre id="evaluation">Available in Week 5.</pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

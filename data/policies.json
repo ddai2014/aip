@@ -1,0 +1,38 @@
+[
+  {
+    "id": "information-security",
+    "title": "Information Security Policy",
+    "owner": "Security & Privacy",
+    "updated": "2026-06-01",
+    "audiences": ["employee", "manager", "security"],
+    "sections": [
+      { "heading": "Approved tools", "text": "Employees must use company-approved applications for business information. Do not upload internal or confidential information to unapproved third-party AI services." },
+      { "heading": "Suspected incidents", "text": "Report suspected data exposure, phishing, or unauthorized access to the Security Operations team immediately through the incident portal. Preserve relevant messages and do not investigate on your own." },
+      { "heading": "Access control", "text": "Access must follow least privilege. Managers review team access quarterly, and privileged access requires documented approval." }
+    ]
+  },
+  {
+    "id": "remote-work",
+    "title": "Remote Work Policy",
+    "owner": "People Operations",
+    "updated": "2026-05-14",
+    "audiences": ["employee", "manager"],
+    "sections": [
+      { "heading": "Work location", "text": "Employees may work remotely from approved locations. A temporary work location outside the employee's home jurisdiction requires manager approval before travel." },
+      { "heading": "Equipment", "text": "Use company-managed devices for company work. Lock your screen when unattended and avoid discussing confidential matters in public spaces." },
+      { "heading": "Availability", "text": "Teams should record agreed working hours and maintain a reliable method for urgent contact during those hours." }
+    ]
+  },
+  {
+    "id": "expense-policy",
+    "title": "Business Expense Policy",
+    "owner": "Finance",
+    "updated": "2026-04-20",
+    "audiences": ["employee", "manager", "finance"],
+    "sections": [
+      { "heading": "Receipts", "text": "Attach an itemized receipt for every expense of 25 USD or more. Submit expense reports within 30 days of the transaction." },
+      { "heading": "Approvals", "text": "Managers approve ordinary business expenses. Travel outside policy, exceptions, and expenses above departmental thresholds require Finance approval before purchase." },
+      { "heading": "Non-reimbursable items", "text": "Personal expenses, traffic fines, and unapproved upgrades are not reimbursable." }
+    ]
+  }
+]
