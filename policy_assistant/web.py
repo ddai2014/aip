@@ -25,6 +25,7 @@ class PolicyHttpHandler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/health": return self.send_json(200, self.application.health())
         if path == "/api/policies": return self.send_json(200, {"policies": self.application.catalog()})
+        if path == "/api/retrieval-modes": return self.send_json(200, {"modes": self.application.retrieval_modes()})
         if path == "/api/metrics":
             result = self.application.metrics()
             return self.send_json(200, result) if result else self.send_json(404, {"error": "Metrics are introduced in Week 4."})

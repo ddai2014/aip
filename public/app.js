@@ -2,6 +2,7 @@ const conversation = document.querySelector("#conversation");
 const form = document.querySelector("#ask");
 const questionInput = document.querySelector("#question");
 const roleSelect = document.querySelector("#role");
+const retrievalModeSelect = document.querySelector("#retrieval-mode");
 const statusMessage = document.querySelector("#status");
 const policiesPanel = document.querySelector("#policies");
 
@@ -98,14 +99,14 @@ function renderAssistantResponse(message, data) {
   `;
 }
 
-async function askQuestion(question, role) {
+async function askQuestion(question, role, retrievalMode) {
   const response = await fetch("/api/chat", {
     method: "POST",
     headers: {
       "content-type": "application/json",
       "X-Demo-Role": role,
     },
-    body: JSON.stringify({ question, role }),
+    body: JSON.stringify({ question, role, retrieval_mode: retrievalMode }),
   });
 
   const data = await response.json();
@@ -118,10 +119,17 @@ async function askQuestion(question, role) {
 }
 
 async function loadPage() {
-  const response = await fetch("/api/policies");
+  const [response, modesResponse] = await Promise.all([
+    fetch("/api/policies"),
+    fetch("/api/retrieval-modes"),
+  ]);
   const data = await response.json();
+  const modes = (await modesResponse.json()).modes;
 
   renderPolicies(data.policies);
+  retrievalModeSelect.innerHTML = modes
+    .map((mode) => `<option value="${escapeHtml(mode.id)}" ${mode.configured ? "" : "disabled"}>${escapeHtml(mode.label)}${mode.configured ? "" : " (configure AWS)"}</option>`)
+    .join("");
   statusMessage.textContent = "Policy documents loaded";
 
   await refreshOptionalPanels();
@@ -142,7 +150,7 @@ form.addEventListener("submit", async (event) => {
   const assistantMessage = addAssistantPlaceholder();
 
   try {
-    const data = await askQuestion(text, roleSelect.value);
+    const data = await askQuestion(text, roleSelect.value, retrievalModeSelect.value);
 
     renderAssistantResponse(assistantMessage, data);
     await refreshOptionalPanels();
