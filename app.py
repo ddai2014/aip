@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
 from pathlib import Path
 from policy_assistant.application import Application
 from policy_assistant.custom_rag import BedrockOpenSearchRetriever

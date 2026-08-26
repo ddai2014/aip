@@ -23,6 +23,7 @@ class BedrockKnowledgeBaseRetriever:
         role_field: str | None = None,
         client: Any | None = None,
     ):
+       
         self.knowledge_base_id = knowledge_base_id or os.getenv("POLICY_ASSISTANT_KB_ID")
         self.role_field = role_field or os.getenv("POLICY_ASSISTANT_KB_ROLE_FIELD", "audience")
         self.client = client
@@ -48,7 +49,7 @@ class BedrockKnowledgeBaseRetriever:
             knowledgeBaseId=self.knowledge_base_id,
             retrievalQuery={"text": question},
             retrievalConfiguration={
-                "vectorSearchConfiguration": {
+                "managedSearchConfiguration": {
                     "numberOfResults": limit,
                     "filter": {"equals": {"key": self.role_field, "value": role}},
                 }

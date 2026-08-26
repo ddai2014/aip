@@ -28,6 +28,8 @@
 ## Start the project
 
 ```bash
+pip install dotenv
+pip install boto3
 python -m unittest discover -s tests -v
 python app.py
 ```
